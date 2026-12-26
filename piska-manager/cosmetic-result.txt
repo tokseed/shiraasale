@@ -1,0 +1,42 @@
+Piska Manager → PiSka SquAd 1168633708941688914
+Снимок настроек: /Users/pasavoronkov/Documents/programm/toksale/piska-manager/snapshot-1168633708941688914-1797883536533758000.json
+для администрации → ~/backend
+Traceback (most recent call last):
+  File "/Users/pasavoronkov/Documents/programm/toksale/piska-manager/roles.py", line 55, in api
+    with urlopen(req, timeout=20, context=context) as res:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pasavoronkov/Documents/programm/toksale/piska-manager/roles.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "/Users/pasavoronkov/Documents/programm/toksale/piska-manager/roles.py", line 83, in main
+    redesign(data, top, api, base, cosmetic or '--apply' in sys.argv, cosmetic)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pasavoronkov/Documents/programm/toksale/piska-manager/roles.py", line 127, in redesign
+    action(old+' → '+new,route,'PATCH',{'name':new})
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pasavoronkov/Documents/programm/toksale/piska-manager/roles.py", line 108, in action
+    return api(route, method, body)
+  File "/Users/pasavoronkov/Documents/programm/toksale/piska-manager/roles.py", line 59, in api
+    raise PermissionError(route) from e
+                          ^^^^^
+NameError: name 'route' is not defined. Did you mean: 'round'?

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <EfVersion>11.0.1</EfVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OfflineSdk)' == 'true'">
+    <TargetFramework>net10.0</TargetFramework>
+    <EfVersion>10.0.10</EfVersion>
+    <DefineConstants>$(DefineConstants);OFFLINE_SDK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(EfVersion)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="$(EfVersion)" PrivateAssets="all" />
+    <PackageReference Condition="'$(OfflineSdk)' != 'true'" Include="Microsoft.AspNetCore.OpenApi" Version="$(EfVersion)" />
+    <PackageReference Condition="'$(OfflineSdk)' != 'true'" Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+    <PackageReference Condition="'$(OfflineSdk)' != 'true'" Include="SixLabors.ImageSharp" Version="3.2.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1 @@
+Нет доступа к записи PiSka Manager Discord. Проверь связку ключей или запусти SaveToken.command.
